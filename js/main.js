@@ -147,7 +147,7 @@ function renderPrice() {
     `1세트 ${won(groups[0].price)} · 택배비 ${won(SHIPPING.fee)} (${SHIPPING.note})`,
     '1세트 = 운전석 + 조수석 앞 와이퍼 2개 (뒤 와이퍼 미포함)',
     ...RETURN_NOTES,
-    '카센터·대량(10세트 이상)은 문자로 문의하시면 별도 단가 안내'
+    '대량 주문은 차종과 수량을 문자로 남겨 주시면 따로 안내'
   ].map(t => `<li>${esc(t)}</li>`).join('');
   byId('faqReturn').textContent = RETURN_NOTES.join('. ') + '.';
 }
