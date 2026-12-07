@@ -20,8 +20,8 @@
   <div class="header-inner">
     <div class="logo">CLEARMAX<span>PRO</span></div>
     <nav id="mainNav">
-      <a href="#price">가격</a>
       <a href="#compat">호환표</a>
+      <a href="#price">가격</a>
       <a href="#howto">주문방법</a>
       <a href="#faq">FAQ</a>
       <a href="#compat" class="nav-cta">내 차 찾기</a>
@@ -47,7 +47,7 @@
   <div class="hero-price-box">
     <div>
       <div class="price-main" id="heroPrice">-</div>
-      <div class="price-unit">1세트(운전석+조수석) · 차종별 가격</div>
+      <div class="price-unit" id="heroUnit">1세트(운전석+조수석)</div>
     </div>
     <div class="hero-divider"></div>
     <div class="hero-badges">
@@ -55,6 +55,7 @@
       <span class="price-badge">🔌 차종 전용 커넥터 일체형</span>
     </div>
   </div>
+  <div class="hero-bulk" id="heroBulk"><!-- JS --></div>
   <div class="hero-btns">
     <a href="#compat" class="btn-primary">🔍 내 차 와이퍼 찾기</a>
     <button type="button" class="btn-outline" data-sms="general">📱 문자로 문의하기</button>
@@ -78,7 +79,7 @@
     </div>
     <div class="stat-item">
       <span class="stat-num" id="statPrice">-</span>
-      <span class="stat-label">1세트 가격 (배송비 별도)</span>
+      <span class="stat-label">1세트 가격 (택배비 별도)</span>
     </div>
   </div>
 </div>
@@ -87,61 +88,6 @@
 <div class="brand-bar">
   <div class="brand-scroll" id="brandBar"><!-- JS --></div>
 </div>
-
-<!-- ======================== FEATURES -->
-<section id="features">
-  <div class="section-header fade-in">
-    <div class="section-tag">FEATURES</div>
-    <h2 class="section-title">이렇게 고르시면 됩니다</h2>
-    <p class="section-sub">같은 차종도 연식에 따라 커넥터가 다릅니다. 연식과 사진으로 확인하세요.</p>
-  </div>
-  <div class="features-grid">
-    <div class="feature-card fade-in">
-      <span class="feature-icon">🔌</span>
-      <h3 class="feature-title">차종 전용 커넥터 일체형</h3>
-      <p class="feature-desc">어댑터를 따로 끼울 필요 없이, 쓰던 와이퍼를 빼고 그대로 끼우는 구조입니다.</p>
-    </div>
-    <div class="feature-card fade-in">
-      <span class="feature-icon">📅</span>
-      <h3 class="feature-title">차종·코드명·연식 정리</h3>
-      <p class="feature-desc">F10, W212, C7처럼 코드명과 연식, 운전석·조수석 길이를 한 줄에 정리했습니다.</p>
-    </div>
-    <div class="feature-card fade-in">
-      <span class="feature-icon">📷</span>
-      <h3 class="feature-title">실물 사진 공개</h3>
-      <p class="feature-desc">판매 중인 제품은 박스 라벨과 커넥터 사진을 확인한 뒤 주문할 수 있습니다.</p>
-    </div>
-    <div class="feature-card fade-in">
-      <span class="feature-icon">🧩</span>
-      <h3 class="feature-title">운전석+조수석 1세트</h3>
-      <p class="feature-desc">앞 와이퍼 두 개가 한 박스에 들어 있습니다. 뒤 와이퍼는 포함되지 않습니다.</p>
-    </div>
-    <div class="feature-card fade-in">
-      <span class="feature-icon">🏷️</span>
-      <h3 class="feature-title">OEM 호환형</h3>
-      <p class="feature-desc">정품이 아닌 OEM 호환형 제품이라 부담 없는 가격으로 드립니다.</p>
-    </div>
-    <div class="feature-card fade-in">
-      <span class="feature-icon">📦</span>
-      <h3 class="feature-title">카센터 대량 공급</h3>
-      <p class="feature-desc">10세트 이상은 문자로 문의하시면 별도 단가를 안내해 드립니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================== PRICE -->
-<section id="price">
-  <div class="section-header fade-in">
-    <div class="section-tag">PRICE</div>
-    <h2 class="section-title">가격 안내</h2>
-    <p class="section-sub">1세트 = 운전석 + 조수석 2개 · 배송비 별도</p>
-  </div>
-  <div class="price-grid" id="priceGrid"><!-- JS --></div>
-  <ul class="price-notes fade-in" id="priceNotes"><!-- JS --></ul>
-  <div class="price-cta fade-in">
-    <a href="#compat" class="btn-order">🔍 내 차 가격 확인하기</a>
-  </div>
-</section>
 
 <!-- ======================== COMPAT TABLE -->
 <section id="compat">
@@ -182,7 +128,6 @@
           <th>연식</th>
           <th>커넥터</th>
           <th>길이<br><small>운전석 / 조수석</small></th>
-          <th>가격 (1세트)</th>
           <th>주문</th>
         </tr>
       </thead>
@@ -192,6 +137,20 @@
 
   <!-- 모바일 카드 -->
   <div class="mobile-cards" id="mobileCards"><!-- JS --></div>
+</section>
+
+<!-- ======================== PRICE -->
+<section id="price">
+  <div class="section-header fade-in">
+    <div class="section-tag">PRICE</div>
+    <h2 class="section-title">많이 살수록 쌉니다</h2>
+    <p class="section-sub">택배비는 주문 1건에 한 번만. 많이 살수록 세트당 가격이 내려갑니다.</p>
+  </div>
+  <div class="price-grid" id="priceGrid"><!-- JS --></div>
+  <ul class="price-notes fade-in" id="priceNotes"><!-- JS --></ul>
+  <div class="price-cta fade-in">
+    <a href="#compat" class="btn-order">🔍 내 차 와이퍼 찾기</a>
+  </div>
 </section>
 
 <!-- ======================== HOW TO ORDER -->
@@ -221,6 +180,47 @@
       <div class="step-num">4</div>
       <div class="step-title">입금 후 발송</div>
       <div class="step-desc">확인 문자와 입금 안내를 드리고, 입금 확인 후 발송합니다. 장착·사용한 제품은 반품되지 않습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FEATURES -->
+<section id="features">
+  <div class="section-header fade-in">
+    <div class="section-tag">FEATURES</div>
+    <h2 class="section-title">이렇게 고르시면 됩니다</h2>
+    <p class="section-sub">같은 차종도 연식에 따라 커넥터가 다릅니다. 연식과 사진으로 확인하세요.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <span class="feature-icon">🔌</span>
+      <h3 class="feature-title">차종 전용 커넥터 일체형</h3>
+      <p class="feature-desc">어댑터를 따로 끼울 필요 없이, 쓰던 와이퍼를 빼고 그대로 끼우는 구조입니다.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">📅</span>
+      <h3 class="feature-title">차종·코드명·연식 정리</h3>
+      <p class="feature-desc">F10, W212, C7처럼 코드명과 연식, 운전석·조수석 길이를 한 줄에 정리했습니다.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">📷</span>
+      <h3 class="feature-title">실물 사진 공개</h3>
+      <p class="feature-desc">판매 중인 제품은 박스 라벨과 커넥터 사진을 확인한 뒤 주문할 수 있습니다.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">🧩</span>
+      <h3 class="feature-title">운전석+조수석 1세트</h3>
+      <p class="feature-desc">앞 와이퍼 두 개가 한 박스에 들어 있습니다. 뒤 와이퍼는 포함되지 않습니다.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">🏷️</span>
+      <h3 class="feature-title">OEM 호환형</h3>
+      <p class="feature-desc">정품이 아닌 OEM 호환형 제품이라 부담 없는 가격으로 드립니다.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">📦</span>
+      <h3 class="feature-title">카센터 대량 공급</h3>
+      <p class="feature-desc">10세트 이상은 문자로 문의하시면 별도 단가를 안내해 드립니다.</p>
     </div>
   </div>
 </section>
@@ -277,13 +277,14 @@
     <a href="#compat" class="btn-primary">🔍 호환표 보기</a>
     <button type="button" class="btn-outline" data-sms="general">📱 문자로 문의하기</button>
   </div>
+  <a class="cta-phone fade-in" id="ctaPhone" href="#">-</a>
 </section>
 
 <!-- ======================== FOOTER -->
 <footer>
   <div class="footer-brand">CLEARMAX PRO</div>
   <p>수입차 전용 와이퍼 · OEM 호환형 · 운전석+조수석 1세트</p>
-  <p style="margin-top:8px;">주문·문의는 '문자 주문' 버튼을 이용해 주세요.</p>
+  <p style="margin-top:8px;">전화·문자 <a id="footPhone" href="#">-</a></p>
 </footer>
 
 <!-- ======================== PHOTO MODAL -->

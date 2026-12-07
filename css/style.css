@@ -1057,3 +1057,111 @@ button.brand-tag:hover { background: rgba(255,255,255,0.18); color: var(--white)
 .box-none { color: #cbd5e1; }
 
 .price-grid.price-grid-single { grid-template-columns: minmax(0, 460px); justify-content: center; }
+
+/* ======================== 2026-12 디자인 정리
+   색 규칙: 남색(배경·글자) / 파랑(누르는 버튼) / 주황(가격·상자 번호) 세 가지만 사용 */
+:root {
+  --primary: #13233f;
+  --text-muted: #5b6b82;
+}
+
+/* 첫 화면: 화면 꽉 채우지 않고 바로 아래 호환표가 보이게 */
+#hero { min-height: 0; padding: 108px 24px 56px; }
+.hero-sub { margin-bottom: 28px; color: rgba(255,255,255,0.75); }
+.hero-price-box { margin-bottom: 14px; }
+.price-unit { color: rgba(255,255,255,0.7); }
+.price-badge { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: #e2e8f0; }
+
+.hero-bulk {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  width: 100%; max-width: 540px; margin: 0 auto 28px;
+}
+.hb {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 12px; padding: 10px 6px; color: #fff; display: flex; flex-direction: column; gap: 1px;
+}
+.hb b { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+.hb span { font-size: 1.05rem; font-weight: 800; }
+.hb small { font-size: 0.72rem; color: rgba(255,255,255,0.65); }
+.hb.hot { background: var(--gold); border-color: var(--gold); color: #1c1203; }
+.hb.hot b, .hb.hot small { color: #3b2604; }
+
+/* 요약 띠: 파란 띠 → 남색 위 얇은 띠 */
+.stats-bar { background: #0c1830; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.stat-num { color: #fff; }
+.stat-item:last-child .stat-num { color: var(--gold); }
+.stat-label { opacity: 0.7; }
+.brand-bar { background: #0c1830; padding-top: 4px; }
+.brand-scroll { gap: 8px; }
+
+/* 섹션 여백 줄이기 */
+section { padding: 64px 24px; }
+.section-header { margin-bottom: 32px; }
+
+/* 호환표 */
+.brand-badge { background: #e8edf5; color: var(--primary); border: 1px solid #d5ddea; }
+.modal-head .brand-badge { background: var(--primary); color: #fff; border: none; }
+.adapter-badge { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.compat-table td { padding: 11px 14px; }
+.compat-table th { padding: 13px 14px; }
+.table-wrap { overflow-x: auto; }
+.row-out td, .mobile-card.row-out { color: #6b7a90; }
+.row-out .model-name, .row-out .size-text { color: #6b7a90; font-weight: 600; }
+.row-out .brand-badge, .row-out .adapter-badge { opacity: 0.6; }
+.row-out { background: #fafbfc; }
+.compat-table tbody tr:hover { background: #f5f8ff; }
+.row-note { color: #b45309; font-weight: 600; }
+.mobile-price { color: #b45309; }
+
+/* 가격: 세트 수별 카드 */
+#price { background: linear-gradient(160deg, #13233f 0%, #0c1830 100%); }
+.price-group.bulk { position: relative; padding: 24px 16px 20px; }
+.price-group.bulk .price-group-name { font-size: 1.1rem; }
+.price-group.bulk .price-group-price { color: #fff; font-size: 1.8rem; }
+.price-group.bulk .price-group-desc { margin: 2px 0 8px; min-height: 0; }
+.price-group.bulk .price-group-two { color: var(--gold); font-size: 0.95rem; }
+.price-group.bulk.hot { background: var(--gold); border-color: var(--gold); }
+.price-group.bulk.hot .price-group-name,
+.price-group.bulk.hot .price-group-price,
+.price-group.bulk.hot .price-group-two { color: #1c1203; }
+.price-group.bulk.hot .price-group-desc { color: #3b2604; }
+.bulk-flag {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: #fff; color: #92400e; font-size: 0.75rem; font-weight: 800;
+  padding: 3px 10px; border-radius: 100px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.price-notes li::before { color: var(--gold); }
+
+/* 특징 카드: 호버 때 파란 테두리 대신 그림자만 */
+.feature-card:hover { border-color: var(--border); }
+
+/* 전화번호 */
+.cta-phone {
+  display: inline-block; margin-top: 28px; color: #fff; font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 800; text-decoration: none; letter-spacing: 0.5px; position: relative; z-index: 1;
+}
+footer a { color: #fff; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 480px) {
+  .hero-bulk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #hero { padding: 96px 16px 44px; }
+  section { padding: 52px 16px; }
+}
+
+/* 표가 잘리는 폭(960px 미만)에서는 카드로 보여주기 */
+@media (max-width: 960px) {
+  .table-wrap { display: none; }
+  .mobile-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto; }
+  .mobile-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .mobile-card-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mobile-card-model { font-weight: 700; color: var(--primary); font-size: 0.95rem; flex: 1; min-width: 0; }
+}
+@media (max-width: 640px) {
+  .mobile-cards { grid-template-columns: 1fr; max-width: 600px; }
+}
+@media (max-width: 480px) {
+  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .price-group.bulk { padding: 20px 10px 16px; }
+  .price-group.bulk .price-group-price { font-size: 1.4rem; }
+}

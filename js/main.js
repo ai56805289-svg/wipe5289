@@ -1,18 +1,11 @@
 // CLEARMAX PRO - 메인 스크립트
-// 데이터·가격·번호는 data.js에서 관리 (번호는 화면에 표시하지 않음)
+// 데이터·가격·번호는 data.js에서 관리
 
 const won = n => n.toLocaleString('ko-KR') + '원';
 const UA = navigator.userAgent;
 const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_MOBILE = IS_IOS || /Android|Mobile/i.test(UA);
 
-const BRAND_COLORS = {
-  'BMW': '#0066cc', '벤츠': '#4b5563', '아우디': '#b91c1c', '폭스바겐': '#1d4ed8', '미니': '#111827',
-  '재규어': '#2d5a1b', '랜드로버': '#3f6b4f', '볼보': '#1e3a8a', '포르쉐': '#7c2d12', '푸조': '#334155',
-  '시트로엥': '#9a3412', '스마트': '#65a30d', '피아트': '#be123c', '사브': '#475569', '벤틀리': '#14532d',
-  '마세라티': '#1e40af', '포드': '#003087', '링컨': '#374151', '캐딜락': '#52525b', '크라이슬러': '#8b4513',
-  '지프': '#5c7a3e', '렉서스': '#7f1d1d', '혼다': '#dc2626', '인피니티': '#27272a', '닛산': '#991b1b'
-};
 
 const byId = id => document.getElementById(id);
 const rowById = {};
@@ -45,6 +38,14 @@ function priceRangeText() {
   const [lo, hi] = priceRange();
   return lo === hi ? won(lo) : `${lo.toLocaleString('ko-KR')}~${won(hi)}`;
 }
+// 택배비 포함 총액과 세트당 가격 (택배비는 주문 1건에 한 번)
+const BULK_SETS = [1, 2, 3, 5];
+function bulkRows(price) {
+  return BULK_SETS.map(n => {
+    const total = price * n + SHIPPING.fee;
+    return { n, total, per: Math.round(total / n / 100) * 100, hot: n === BULK_SETS[BULK_SETS.length - 1] };
+  });
+}
 function boxText(r) {
   return (r.box || []).map(n => String(n).padStart(2, '0')).join('·');
 }
@@ -74,8 +75,14 @@ function renderSummary() {
   byId('statPrice').textContent = priceRangeText();
   byId('heroTotal').textContent = wiperData.length;
   byId('heroPrice').textContent = priceRangeText();
-  byId('heroShip').textContent = `🚚 배송비 ${won(SHIPPING.fee)} (2세트 이상 1건)`;
-  byId('faqShip').textContent = `배송비는 ${won(SHIPPING.fee)}입니다. 2세트 이상 여러 세트를 주문해도 배송비는 한 번만 받습니다.`;
+  byId('heroShip').textContent = `🚚 택배비 ${won(SHIPPING.fee)} (여러 세트도 1번만)`;
+  const [lo, hi] = priceRange();
+  byId('heroUnit').textContent = lo === hi ? '1세트(운전석+조수석) · 전 차종 같은 가격' : '1세트(운전석+조수석) · 차종별 가격';
+  byId('heroBulk').innerHTML = lo === hi ? bulkRows(lo).map(b => `
+    <div class="hb${b.hot ? ' hot' : ''}"><b>${b.n}세트</b><span>${won(b.total)}</span><small>세트당 ${won(b.per)}</small></div>`).join('') : '';
+  const tel = SMS_PHONE_NUMBER.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+  ['ctaPhone', 'footPhone'].forEach(id => { const a = byId(id); a.textContent = id === 'ctaPhone' ? `📞 전화·문자 ${tel}` : tel; a.href = `tel:${SMS_PHONE_NUMBER}`; });
+  byId('faqShip').textContent = `택배비는 ${won(SHIPPING.fee)}입니다. 여러 세트를 주문해도 택배비는 한 번만 받아서, 많이 살수록 세트당 가격이 내려갑니다.`;
 }
 
 function brandsInOrder() {
@@ -124,12 +131,20 @@ function renderPrice() {
       <div class="price-group-price">${won(price)}<small> / 1세트</small></div>
       <div class="price-group-two">택배비 포함 1세트 ${won(price + SHIPPING.fee)} · 2세트 ${won(price * 2 + SHIPPING.fee)} · 3세트 ${won(price * 3 + SHIPPING.fee)}</div>
     </div>`;
-  byId('priceGrid').classList.toggle('price-grid-single', single);
+  const bulkCard = b => `
+    <div class="price-group bulk fade-in${b.hot ? ' hot' : ''}">
+      ${b.hot ? '<div class="bulk-flag">가장 저렴</div>' : ''}
+      <div class="price-group-name">${b.n}세트</div>
+      <div class="price-group-price">${won(b.total)}</div>
+      <div class="price-group-desc">택배비 포함</div>
+      <div class="price-group-two">세트당 ${won(b.per)}</div>
+    </div>`;
+  byId('priceGrid').classList.remove('price-grid-single');
   byId('priceGrid').innerHTML = single
-    ? card('전 차종 동일 가격', '판매 중인 모든 차종', groups[0].price)
+    ? bulkRows(groups[0].price).map(bulkCard).join('')
     : groups.map(g => card(g.name, g.desc, g.price)).join('');
   byId('priceNotes').innerHTML = [
-    `택배비 ${won(SHIPPING.fee)} · ${SHIPPING.note}`,
+    `1세트 ${won(groups[0].price)} · 택배비 ${won(SHIPPING.fee)} (${SHIPPING.note})`,
     '1세트 = 운전석 + 조수석 앞 와이퍼 2개 (뒤 와이퍼 미포함)',
     ...RETURN_NOTES,
     '카센터·대량(10세트 이상)은 문자로 문의하시면 별도 단가 안내'
@@ -175,6 +190,12 @@ function applyFilters() {
     const fields = [r.brand, r.model, r.code, r.years, r.adapter, r.driver, r.passenger, ...boxKeys, ...String(r.kw).split(/\s+/)];
     return fields.some(f => normalize(f).includes(keyword));
   });
+  // 브랜드 안에서는 판매중을 먼저 (브랜드 순서는 유지)
+  const brandIdx = {};
+  brandsInOrder().forEach((b, i) => { brandIdx[b] = i; });
+  filtered = filtered.map((r, i) => ({ r, i })).sort((x, y) =>
+    (brandIdx[x.r.brand] - brandIdx[y.r.brand]) || ((x.r.status === 'on' ? 0 : 1) - (y.r.status === 'on' ? 0 : 1)) || (x.i - y.i)
+  ).map(x => x.r);
 
   const on = filtered.filter(r => r.status === 'on').length;
   byId('resultCount').textContent = `${filtered.length}개 차종 · 판매중 ${on} · 품절 ${filtered.length - on}`;
@@ -200,19 +221,17 @@ function modelCell(r) {
 function renderTable() {
   const tbody = byId('wiperTableBody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="8" class="no-result">검색 결과가 없습니다. 차종과 연식을 문자로 남겨 주시면 확인해 드립니다.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="no-result">검색 결과가 없습니다. 차종과 연식을 문자로 남겨 주시면 확인해 드립니다.</td></tr>';
     return;
   }
   tbody.innerHTML = filtered.map(r => {
-    const price = priceOf(r);
     return `<tr class="${r.status === 'on' ? '' : 'row-out'}">
       <td>${boxBadge(r)}</td>
-      <td><span class="brand-badge" style="background:${BRAND_COLORS[r.brand] || '#666'}">${esc(r.brand)}</span></td>
+      <td><span class="brand-badge">${esc(r.brand)}</span></td>
       <td>${modelCell(r)}</td>
       <td class="years-text">${esc(r.years || '-')}</td>
       <td><span class="adapter-badge">${esc(r.adapter)}</span></td>
       <td class="size-text">${esc(r.driver)} / ${esc(r.passenger)}</td>
-      <td class="price-text">${price ? won(price) : '-'}</td>
       <td>${statusCell(r)}</td>
     </tr>`;
   }).join('');
@@ -229,7 +248,7 @@ function renderCards() {
     return `<div class="mobile-card ${r.status === 'on' ? '' : 'row-out'}">
       <div class="mobile-card-header">
         ${r.box && r.box.length ? boxBadge(r) : ''}
-        <span class="brand-badge" style="background:${BRAND_COLORS[r.brand] || '#666'}">${esc(r.brand)}</span>
+        <span class="brand-badge">${esc(r.brand)}</span>
         <span class="mobile-card-model">${esc(r.model)}${r.code ? ` <small>${esc(r.code)}</small>` : ''}</span>
         ${r.status === 'on' ? `<span class="mobile-price">${won(price)}</span>` : '<span class="status status-out">품절</span>'}
       </div>
@@ -307,7 +326,6 @@ function openModal(r) {
   const pad = String(r.img).padStart(2, '0');
   const count = IMAGE_COUNT[r.img] || 1;
   byId('modalBrand').textContent = r.brand;
-  byId('modalBrand').style.background = BRAND_COLORS[r.brand] || '#666';
   byId('modalTitle').textContent = `${r.model}${r.code ? ' (' + r.code + ')' : ''}`;
   byId('modalInfo').innerHTML = `
     <span class="box-badge">📦 상자 ${boxText(r)}</span>
